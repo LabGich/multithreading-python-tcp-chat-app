@@ -140,6 +140,62 @@ Alternatively, download the repository as a ZIP file and extract it.
 Step 3: Open the Project
 Open the project folder in Visual Studio Code or your preferred Python editor.
 
+
+## Environment Configuration
+
+This project uses environment variables to configure
+the TCP server and client.
+
+We use `python-dotenv` to load configuration from
+a `.env` file.
+
+### Setup
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create your environment configuration:
+
+```bash
+cp .env.example .env
+```
+
+On Windows Command Prompt:
+
+```cmd
+copy .env.example .env
+```
+
+### Configuration Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| HOST | 0.0.0.0 | Server listening interface |
+| SERVER_HOST | 127.0.0.1 | Server address used by clients |
+| PORT | 5555 | TCP communication port |
+
+### Example .env
+
+```dotenv
+HOST=0.0.0.0
+SERVER_HOST=127.0.0.1
+PORT=5555
+```
+
+### Important
+
+- Never commit your `.env` file to GitHub.
+- Commit `.env.example` so other developers can
+  configure their own environments.
+- Use `127.0.0.1` for clients running on the same
+  computer as the server.
+- Use the server computer's LAN IP address for
+  clients connecting over a local network.
+
+
 ## Practical Implementation
 
 We will develop the application in two parts.
