@@ -7,10 +7,10 @@ from dotenv import load_dotenv
 load_dotenv()
 
 HOST = os.getenv("HOST", "0.0.0.0")
-PORT = os.getenv("PORT", "5555")
+PORT = int(os.getenv("PORT", "5555"))
 
-clients = []
-lock = threading.lock()
+clients = {}
+lock = threading.Lock()
 
 def broadcast(message, sender=None):
     with lock:
@@ -43,7 +43,23 @@ def handle_client(client, address):
     try:
         client.sendall(b"Enter your username: ")
 
-        username = client.recv(1024).decode("utf-8").strip()
+        username_data = b""
+
+        while not username_data.endswith(b"\n"):
+            chunk = client.recv(1024)
+
+            if not chunk:
+                return
+
+            username_data += chunk
+
+            if len(username_data) > 1024:
+                return
+
+        username = username_data.decode("utf-8").strip()
+
+        if not username:
+            return
 
         if not username:
             return
@@ -104,6 +120,8 @@ def start_server():
     try:
         while True:
             client, address = server.accept()
+
+            print(f"New connection from {address}")
 
             thread = threading.Thread(
                 target=handle_client,
